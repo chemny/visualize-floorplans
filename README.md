@@ -8,7 +8,7 @@ An Agent Skill for homeowners and renovation design teams. Start with one floor-
 
 Furniture layouts and style references are optional. The floor plan, furniture drawings and 3D preview use the same scheme.
 
-Version: 0.2.14 (local release candidate).
+Current version: 0.2.14.
 
 ## Preview
 
@@ -44,10 +44,23 @@ For concept design; not a replacement for site measurements, structural assessme
 
 ## Installation
 
-Send this request to your Agent:
+### Requirements
+
+Start with an Agent client that supports local Skills and the core runtime. Configure image and video tools when needed.
+
+| Item | Requirement |
+| --- | --- |
+| Agent client | Local Skill support; see [runtime guidance](references/platform-runtime.md) for client support |
+| Core runtime | Python 3.11 or newer and a modern browser |
+| Images and video | Configure the required tools or services when using these features |
+
+### Quick Installation
+
+Install or update from this repository’s main branch. Send this request to your Agent:
 
 ```text
-Install this Skill: https://github.com/chemny/visualize-floorplans
+Install or update this Skill: https://github.com/chemny/visualize-floorplans
+Use the current version on the main branch.
 Check the core environment first. Explain any missing dependencies and get my confirmation before installing them, then verify that the Skill works.
 ```
 
@@ -96,8 +109,23 @@ Confirm and preview the route and camera before creating the video; add narratio
 
 [Usage guide](references/guided-user-workflow.md) · [Reference cases](assets/reference-cases/)
 
+## How It Works
+
+The Agent reviews needs, proposes designs and coordinates tools. Python scripts maintain the scheme and run checks; the H5 workbench displays matching 2D/3D views and saves edits. Image tools create concepts from the confirmed scheme. Optional tour tools plan and preview cameras before generating an approved video.
+
+## Repository Structure
+
+| Entry | Contents |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Skill entry point, workflow and version |
+| [scripts/](scripts/) | Scheme, validation, workbench build and tour tools |
+| [assets/](assets/) | Workbench, templates and reference materials |
+| [references/](references/) | Usage guides and task-specific rules |
+
 ## License
 
 Original code and documentation use [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for upstream and dependency licenses. Case materials retain their respective rights.
+
+## About Me
 
 Maintained by [chemny](https://github.com/chemny) · [Report an issue](https://github.com/chemny/visualize-floorplans/issues)

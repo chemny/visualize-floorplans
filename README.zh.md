@@ -8,7 +8,7 @@
 
 家具布局图、风格参考图都不是必需材料。户型图、家具布局图和三维预览使用同一套方案。
 
-版本：0.2.14（本地发布候选）。
+当前版本：0.2.14。
 
 ## 效果预览
 
@@ -44,10 +44,23 @@ https://github.com/user-attachments/assets/51f3b6ef-f170-41ec-b54c-65b9fc957abf
 
 ## 安装
 
-将以下内容发给你的 Agent：
+### 配置要求
+
+先准备支持本地技能的 Agent 客户端和基础运行环境，图片与视频工具按需配置。
+
+| 项目 | 要求 |
+| --- | --- |
+| Agent 客户端 | 支持本地 Skills；客户端支持范围见[运行环境说明](references/platform-runtime.md) |
+| 基础运行环境 | Python 3.11 或更新版本及现代浏览器 |
+| 图片与视频 | 使用对应功能时再配置所需工具或服务 |
+
+### 快速安装
+
+统一从本仓库的 main 主分支安装或更新。将以下内容发给你的 Agent：
 
 ```text
-帮我安装这个 Skill：https://github.com/chemny/visualize-floorplans
+帮我安装或更新这个 Skill：https://github.com/chemny/visualize-floorplans
+使用 main 主分支的当前版本。
 先检查基础环境；缺少依赖时说明安装方案，经我确认后再安装，并验证能否正常使用。
 ```
 
@@ -96,8 +109,23 @@ https://github.com/user-attachments/assets/51f3b6ef-f170-41ec-b54c-65b9fc957abf
 
 [使用说明](references/guided-user-workflow.md) · [参考案例](assets/reference-cases/)
 
+## 工作原理
+
+Agent 负责理解需求、提出方案并协调工具；Python 脚本维护方案与检查，H5 工作台展示同源二维、三维并保存编辑。效果图工具按确认方案生成概念图；可选导览工具先规划和预演镜头，确认后生成视频。
+
+## 目录结构
+
+| 入口 | 内容 |
+| --- | --- |
+| [SKILL.md](SKILL.md) | 技能入口、工作流程与版本 |
+| [scripts/](scripts/) | 方案、检查、工作台构建与导览工具 |
+| [assets/](assets/) | 工作台、模板和参考素材 |
+| [references/](references/) | 使用说明和专项规则 |
+
 ## 许可
 
 原创代码与文档使用 [MIT](LICENSE)。上游及依赖许可见[第三方说明](THIRD_PARTY_NOTICES.md)；案例素材保留各自权利。
+
+## 关于我
 
 由 [chemny](https://github.com/chemny) 维护 · [问题反馈](https://github.com/chemny/visualize-floorplans/issues)
