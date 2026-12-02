@@ -1,14 +1,22 @@
 {
   "caseId": "jujian-beta4-review-20261006",
-  "caseSha256": "e8293155d369c69126bac24783430cbb86ccad6f61321f3ede2dc7736f620b9c",
-  "engineSha256": "1a5bba5e3cc703868fcadb653e0065e1a06ad7687fd5528378ace91866f846cc",
-  "htmlSha256": "6991ded113cc86c875fb82237c8e343a668b984299d955f67393c43fadf91c2f",
+  "caseSha256": "d11a33614507b7424d081dd431e54946736cd4db95b99b4d524b0d3d7023bfa3",
+  "engineSha256": "8bdff236f8bcf5a3c72102d769de92434a1a788fdaee69baee2b134a0825befc",
+  "htmlSha256": "05105e3e235c0316b42d0aaeb54e804cfbf793fec04b33063df1338c27b6d983",
+  "engineProvenance": {
+    "status": "pass",
+    "schema": "h5-engine-provenance/1",
+    "sourceSha256": "30295b4c741e15e288271185c272d1cd0fc6a8f85076a5858d95a4d7cc030529",
+    "engineSha256": "8bdff236f8bcf5a3c72102d769de92434a1a788fdaee69baee2b134a0825befc",
+    "registrySha256": "f95f96bc465bc7f599cf7c30999e8695e0d28c459edf7207b0cded9f0aed36c5",
+    "manifestSha256": "69f9a903066dac552787962b1cac0e60e59a260793d5ea41835284b9961c6abb"
+  },
   "status": "built",
   "humanAcceptance": "not inferred from build",
   "sourceSchemeSha256": "7b9ba276f95077d7b1c9974a03035274811275dcd52bfa0a712c7e4c995c376e",
   "validation": "input contract only; no visual or cross-floorplan regression",
-  "workbenchVersion": "0.2.0",
-  "templateSha256": "975c2929f9802b462f97235301ae41657cc69642c879218e71b46c7ad43cfe9a",
+  "workbenchVersion": "0.2.9",
+  "templateSha256": "8dab6859772685c9f0a770cac78679ffded7a9d309c38e83aea4e5ee9f80aca8",
   "lightingCheck": {
     "status": "pass",
     "coverage": [
@@ -88,5 +96,216 @@
     ],
     "warnings": [],
     "scope": "Input checks only; actual emitting-face occlusion and room brightness require mesh/visual inspection."
+  },
+  "floorBoundaryCheck": {
+    "status": "pass",
+    "toleranceMm": 120,
+    "source": "wall faces and explicit opening spans",
+    "rooms": [
+      {
+        "id": "Z1",
+        "beforeMm2": 8222400.0,
+        "afterMm2": 8129650.0
+      },
+      {
+        "id": "Z2",
+        "beforeMm2": 8864450.0,
+        "afterMm2": 9069200.0
+      },
+      {
+        "id": "Z3",
+        "beforeMm2": 2902800.0,
+        "afterMm2": 2954800.0
+      },
+      {
+        "id": "Z4",
+        "beforeMm2": 28066350.0,
+        "afterMm2": 28402050.0
+      },
+      {
+        "id": "Z5",
+        "beforeMm2": 15138400.0,
+        "afterMm2": 15169400.0
+      },
+      {
+        "id": "Z6",
+        "beforeMm2": 3942400.0,
+        "afterMm2": 4038400.0
+      },
+      {
+        "id": "Z7",
+        "beforeMm2": 3006850.0,
+        "afterMm2": 3270850.0
+      },
+      {
+        "id": "Z8",
+        "beforeMm2": 5178800.0,
+        "afterMm2": 5394800.0
+      },
+      {
+        "id": "Z9",
+        "beforeMm2": 10358200.0,
+        "afterMm2": 10358200.0
+      }
+    ],
+    "wallOverlapRemovedMm2": 766600.0,
+    "outsideRemovedMm2": 0,
+    "gapFilledMm2": 191625.0,
+    "unresolvedGapMm2": 0,
+    "retainedConnections": [
+      {
+        "id": "FC-05",
+        "areaMm2": 100.0,
+        "materialRoomId": "Z4",
+        "scope": "finish only; not a usable room or path"
+      },
+      {
+        "id": "FC-06",
+        "areaMm2": 24750.0,
+        "materialRoomId": "Z7",
+        "scope": "finish only; not a usable room or path"
+      },
+      {
+        "id": "FC-15",
+        "areaMm2": 2400.0,
+        "materialRoomId": "Z7",
+        "scope": "finish only; not a usable room or path"
+      }
+    ],
+    "reassignedFragments": [],
+    "mergedConnectionCount": 12,
+    "exactSharedEdges": true
+  },
+  "doorSourceCheck": {
+    "status": "not_provided",
+    "scope": "Legacy input; source door leaf counts not verified"
+  },
+  "doorOperationCheck": {
+    "status": "fail",
+    "doors": [
+      {
+        "openingId": "W02",
+        "wallId": "W02",
+        "mechanism": "stacked_slide",
+        "status": "fail",
+        "conflicts": [
+          {
+            "kind": "wall",
+            "part": "panel",
+            "wallId": "W02",
+            "slideOpen": 0.0
+          }
+        ],
+        "netOpeningMm": 845.0,
+        "parkingChecked": false
+      },
+      {
+        "openingId": "W05",
+        "wallId": "W05",
+        "mechanism": "single",
+        "status": "pass",
+        "conflicts": [],
+        "hingeEnd": "start",
+        "swing": 1,
+        "angleDegrees": 90
+      },
+      {
+        "openingId": "W06",
+        "wallId": "W06",
+        "mechanism": "single",
+        "status": "fail",
+        "conflicts": [
+          {
+            "kind": "furniture",
+            "part": "leaf",
+            "objectId": "F42",
+            "angleDegrees": 60.0,
+            "leafSide": "end"
+          },
+          {
+            "kind": "furniture",
+            "part": "leaf",
+            "objectId": "R12-SW-Z2",
+            "angleDegrees": 86.0,
+            "leafSide": "end"
+          },
+          {
+            "kind": "furniture",
+            "part": "leaf",
+            "objectId": "R12-SO-Z2",
+            "angleDegrees": 86.0,
+            "leafSide": "end"
+          },
+          {
+            "kind": "wall",
+            "part": "handle",
+            "wallId": "W03",
+            "angleDegrees": 90.0,
+            "leafSide": "end"
+          }
+        ],
+        "hingeEnd": "end",
+        "swing": -1,
+        "angleDegrees": 90
+      },
+      {
+        "openingId": "W09",
+        "wallId": "W09",
+        "mechanism": "single",
+        "status": "pass",
+        "conflicts": [],
+        "hingeEnd": "start",
+        "swing": -1,
+        "angleDegrees": 90
+      },
+      {
+        "openingId": "W18",
+        "wallId": "W18",
+        "mechanism": "single",
+        "status": "pass",
+        "conflicts": [],
+        "hingeEnd": "start",
+        "swing": -1,
+        "angleDegrees": 90
+      },
+      {
+        "openingId": "W35",
+        "wallId": "W35",
+        "mechanism": "single",
+        "status": "pass",
+        "conflicts": [],
+        "hingeEnd": "start",
+        "swing": -1,
+        "angleDegrees": 90
+      },
+      {
+        "openingId": "W36",
+        "wallId": "W36",
+        "mechanism": "single",
+        "status": "pass",
+        "conflicts": [],
+        "hingeEnd": "start",
+        "swing": 1,
+        "angleDegrees": 90
+      }
+    ],
+    "paths": [],
+    "pathStatus": "not_provided",
+    "outsideEntrance": "not_inferred",
+    "basis": "2-degree hinged / 2-percent sliding samples; nominal handles and full parking projection; present other-door poses; no product certification",
+    "limitations": [
+      "Door-to-door check uses the other door current pose, not every simultaneous motion combination",
+      "Receiving-wall preference and main-leaf use need an explicit design review",
+      "Track attachment and individual hardware installation are separate checks"
+    ]
+  },
+  "facilityUseCheck": {
+    "status": "not_provided",
+    "facilities": [],
+    "scope": "No facility operation declarations"
+  },
+  "layoutReviewCheck": {
+    "status": "not_provided",
+    "scope": "Legacy build; layout reasonableness/group/intent not verified"
   }
 }

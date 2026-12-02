@@ -2,7 +2,7 @@
   "schema": "floor-visualization-reference-case/1.0",
   "title": "居间 · 香槟珍珠",
   "entrypoint": "index.html",
-  "workbenchVersion": "0.2.0",
+  "workbenchVersion": "0.2.9",
   "scope": "curated final outputs and supplied references; no intermediate versions or audit history",
   "representations": {
     "currentWorkbench": "workbench/index.html",
@@ -14,19 +14,19 @@
     "drawings": "selected older handoff drawings; current re-export deferred",
     "mesh": "historical concept-media source; not the updated narrated tour source",
     "acceptance": "video presentation and historical reference materials have separate scopes; not an engineering certification",
-    "currentRendering": "native display pixel ratio without adaptive reductions or DPR cap; collision and batching/on-change rendering updated; generic indoor shadows disabled by default; current case trials one fixed 512-pixel dining pendant shadow pending visual review; unlit black wall cuts and omnidirectional ceiling diffusers; architectural presentation cut with complete furniture, closed architectural caps and full-model restoration; champagne finish revision 6, brushed silver fridge and 35 mm TV; dining/coffee accessories and scoped kitchen-corner decor; living/dining/entrance plain marble and champagne/pearl cabinets; common TV and lighting behavior shared across styles; isolated independent-HTML persistence and explicit material-following floor connection patches, connection area separately reported; reduced global fill and night gain, local ceiling finish lift",
+    "currentRendering": "native display pixel ratio without adaptive reductions or DPR cap; collision and batching/on-change rendering updated; generic indoor shadows disabled by default; current case trials one fixed 512-pixel dining pendant shadow pending visual review; unlit black wall cuts and omnidirectional ceiling diffusers; architectural presentation cut with complete furniture, closed architectural caps and full-model restoration; champagne finish revision 6, brushed silver fridge and 35 mm TV; dining/coffee accessories and scoped kitchen-corner decor; living/dining/entrance plain marble and champagne/pearl cabinets; common TV and lighting behavior shared across styles; isolated independent-HTML persistence and explicit material-following floor connection patches, connection area separately reported; reduced global fill and night gain, local ceiling finish lift; rebuilt with current engine and explicit aperture floor connections, with external thin finish strips kept separate from usable rooms",
     "tourCamera": "tour/camera-frames.json; original planning files retained separately"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 3481,
-      "sha256": "19cedbb8ce42b4e1e704029f3df2412cc8047ef7ef83dc5306b29ac7fc2c3eec"
+      "bytes": 3732,
+      "sha256": "e99f3ccae738a7b73c3fb058d3b84b49726f61e36a6f0a09e9c2eff6cc1077ff"
     },
     {
       "path": "data/case.json",
-      "bytes": 158555,
-      "sha256": "e8293155d369c69126bac24783430cbb86ccad6f61321f3ede2dc7736f620b9c"
+      "bytes": 163047,
+      "sha256": "d11a33614507b7424d081dd431e54946736cd4db95b99b4d524b0d3d7023bfa3"
     },
     {
       "path": "data/media-source-mesh.json.gz",
@@ -135,8 +135,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8538,
-      "sha256": "903a0d55774629f3f9938862fbca2203186ae4922a50c3a67edc5aeb5e6b9448"
+      "bytes": 8543,
+      "sha256": "07ae18b8122a526cb170e5e72c780ecbd8d9605248f8da632a6af526e78dbb99"
     },
     {
       "path": "inputs/家具参考.png",
@@ -190,13 +190,13 @@
     },
     {
       "path": "workbench/index.html",
-      "bytes": 4800104,
-      "sha256": "6991ded113cc86c875fb82237c8e343a668b984299d955f67393c43fadf91c2f"
+      "bytes": 6255217,
+      "sha256": "05105e3e235c0316b42d0aaeb54e804cfbf793fec04b33063df1338c27b6d983"
     },
     {
       "path": "workbench/index.build.json",
-      "bytes": 2254,
-      "sha256": "c8d82deb40a783dfc3b6dc268e3bd6d6aba7445f8855437d47359d8e6f25dd19"
+      "bytes": 7962,
+      "sha256": "8294a62090dadba10ac5af10d9aa0522723bb87f4f46551fbe1c21c87b71d96b"
     },
     {
       "path": "tour/camera-frames.json",
@@ -214,5 +214,5 @@
       "sha256": "a0dcf2867841590edbb2f781462fa629785720e54db85b2d4df19546d3afcea9"
     }
   ],
-  "indexedBytes": 98113438
+  "indexedBytes": 99579007
 }
