@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.2.14 — 发布候选
+## 0.2.14 — 2026-12-05
 
+自 0.2.2 之后的首个公开发行版；下列 0.2.3 至 0.2.13 的本地阶段记录一并包含在本版。
+
+- 修复：`package_local.py` 误用工作台版本号核对 `SKILL.md` 与 README，两个版本号不同时无法打包；改为核对 Skill 版本，打包清单另记工作台版本。
 - 修复：`stage_cleanup.py` 在 Windows 上备份后落盘失败（只读句柄不能 `fsync`），导致项目清理无法执行；改为以读写方式打开备份文件再落盘。
 - 修复：`blender_draft_review.py` 一处写法只能在 Python 3.12 以上解析，改为兼容 3.11；工作台浏览器验收的门类型清单补上“防盗”；`plan-order` 只在案例确有椅子收进桌下时运行，否则记为不适用；`tour-pages` 传入目录时说明应传 `rehearsal.json`；CI 保留各项检查的详细输出供下载。
 - 预演灯光：灯具强度默认乘 20（上限 50）、曝光 1.2、半球光 0.9、环境光 0.2（`h5.py prepare --fixture-gain/--exposure`），只影响预演运行包；Blender 终渲染不变。灯具可见性审计（`inspectLighting`）由一条射线改为九条探测射线，任一条先打到发光面即算可见，避免网格接缝造成的误判；真被不透明面挡住的灯仍判不可见（`test_lamp_audit_browser.mjs` 用真实运行包验证）。
@@ -58,7 +61,7 @@
 - Require explicit displayed-animation approval before every tour capture in Python and the direct browser adapter, including low-resolution previews and ranges.
 - Bind approval to the exact route, heading, timing and source artifacts; block over-budget routes and preserve pending user/visual states.
 
-## Unreleased
+## 本地阶段记录（原 Unreleased，并入 0.2.14）
 
 - Local 0.2.8: connect real-opening doorway composition diagnostics and bounded joint position/gaze candidates to `plan-tour`; add explicit revision scopes that freeze approved observations and all undeclared frame fields. Generate hash-bound synchronous before/after pages and conclusive engineering closeout reports, separate from playback/user acceptance. Share candidate/deadline/mesh budgets, preserve hard gates, and reject stale target-binding evidence. Read `revisionOutcome`: baseline retention is not a successful repair. No current-case update, video capture or publication is implied.
 

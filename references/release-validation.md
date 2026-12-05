@@ -1,3 +1,20 @@
+# Release review · 0.2.14 · 2026-12-05
+
+First public release since 0.2.2. Skill version 0.2.14; workbench build 0.2.9.
+
+Checked:
+- GitHub CI on macOS and Windows with Python 3.11 and 3.13: Python regression, JavaScript module regression, engine provenance and component capability index.
+- macOS only, run locally: generated-workbench browser acceptance and cross-layout matrix on the bundled reference and synthetic layouts, three Blender 5.2 API checks, synthetic narration/four-stage browser integration.
+- macOS only, one private case: route planning through the complete camera rehearsal reproduced the previously reviewed frames exactly. The rehearsal still reports screen findings; that case has no accepted final video, and the case is not part of this release.
+
+Not checked:
+- Recognition and layout from a new floor-plan image, end to end.
+- Video capture and narration on a real case for this version.
+- Windows browser, Blender and full Agent workflow; live runs in other Agent clients.
+- Image and video providers. Checks do not certify construction fidelity or viewing comfort.
+
+Known limit: where a wall can only be shown by a very wide sweep, it may conflict with furniture readability, observation time or doorway turn limits; the user decides whether the case gets an exception.
+
 # Release review · 0.2.2 · 2026-10-08
 
 Homeowner tour methods and a second accepted example are included. Current local checks are recorded under the ignored release preparation directory. Codex/macOS is exercised; Windows remains source-reviewed, and Claude Code/OpenClaw remain untested. Existing disclosed compatibility boundaries are unchanged. The accepted example retains pending internal continuous playback inspection separately from explicit user acceptance.
