@@ -5,6 +5,10 @@ from unittest.mock import patch
 from PIL import Image
 from route_rehearsal import build as rehearsal
 from tour_pages import build,sha,read,ASSETS
+class TourPagesInputTests(unittest.TestCase):
+ def test_a_folder_instead_of_the_rehearsal_file_is_explained(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   with self.assertRaisesRegex(ValueError,'rehearsal.json'):build(tmp,Path(tmp)/'out')
 class TourPagesTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name);p=self.p

@@ -10,6 +10,12 @@ class BrowserSuiteTest(unittest.TestCase):
   self.assertIn('copy',suite.selected_checks('core'));self.assertIn('bathtub-resize',suite.selected_checks('full'))
   with self.assertRaises(ValueError):suite.selected_checks('wrong')
   self.assertFalse(suite.prerequisite(self.case(),'copy')[0]);self.assertFalse(suite.prerequisite(self.case(),'bathtub')[0])
+ def test_plan_order_needs_a_seat_actually_tucked_under_a_table(self):
+  def item(kind,cx,**more):return {'id':kind+str(cx),'type':kind,'cx':cx,'cy':0,'w':600,'d':600,'rot':0,**more}
+  case=self.case()
+  case['initialState']['furniture']=[item('table',0),item('chair',2000)];self.assertFalse(suite.prerequisite(case,'plan_pair')[0])
+  case['initialState']['furniture']=[item('table',0),item('chair',300)];self.assertTrue(suite.prerequisite(case,'plan_pair')[0])
+  case['initialState']['furniture']=[item('table',0),item('chair',300,assemblyOwner='set')];self.assertFalse(suite.prerequisite(case,'plan_pair')[0])
  def test_skips_and_blockers_are_not_pass(self):
   self.assertEqual(suite.suite_status([{'status':'not_applicable'}]),'not_applicable');self.assertEqual(suite.suite_status([{'status':'blocked'}]),'blocked');self.assertEqual(suite.suite_status([{'status':'pass'},{'status':'fail'}]),'fail')
  def test_subtest_cannot_pass_without_actual_artifact_evidence(self):

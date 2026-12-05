@@ -67,7 +67,9 @@ def build(rehearsal_path,out,job=None,job_base=None,ffprobe=None,existing=False)
  from tour_render import engine, ENGINES
  render_engine=engine(job)
  if job.get('schema','homeowner-tour-pages-job/1')!='homeowner-tour-pages-job/1':raise ValueError('Unsupported presentation job')
- base=Path(job_base or '.').resolve();mp=Path(rehearsal_path).resolve();m=read(mp)
+ base=Path(job_base or '.').resolve();mp=Path(rehearsal_path).resolve()
+ if not mp.is_file():raise ValueError(f'--rehearsal must be the rehearsal.json file of a generated rehearsal (usually <plan-tour output>/rehearsal/rehearsal.json), got: {mp}')
+ m=read(mp)
  if m.get('schema')!='homeowner-route-rehearsal/1':raise ValueError('Expected a generated rehearsal manifest')
  paths={k:ref(m,k,mp.parent) for k in ('tour','config','plan','animation','timing','bundle')}
  tour=read(paths['tour']);config=read(paths['config']);timing=read(paths['timing'])

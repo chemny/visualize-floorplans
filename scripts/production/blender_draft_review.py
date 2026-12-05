@@ -42,7 +42,8 @@ def validation_index(root,rows,comparison_href=None,*,heading=None,intro=None,fo
   resolve(result['video'],out)
   for key in ('scene','tour'):resolve(result['sources'][key],out)
   relative=out.relative_to(p).as_posix();title=html.escape(row['title']);seconds=result['probe']['seconds']
-  cards.append(f'<section class="validation-card"><h2>{title}</h2><p class="validation-note">{seconds:.2f} 秒 · {result["probe"]["width"]} × {result["probe"]["height"]}</p><video controls playsinline preload="metadata" src="{html.escape(relative,quote=True)}/draft.mp4"></video><p class="validation-note">{html.escape(row.get('reviewNote','动态效果待审阅'))}</p><p><a href="{html.escape(relative,quote=True)}/index.html">单段与原路线 →</a></p></section>')
+  note=row.get('reviewNote','动态效果待审阅')
+  cards.append(f'<section class="validation-card"><h2>{title}</h2><p class="validation-note">{seconds:.2f} 秒 · {result["probe"]["width"]} × {result["probe"]["height"]}</p><video controls playsinline preload="metadata" src="{html.escape(relative,quote=True)}/draft.mp4"></video><p class="validation-note">{html.escape(note)}</p><p><a href="{html.escape(relative,quote=True)}/index.html">单段与原路线 →</a></p></section>')
   report.append({'title':row['title'],'result':bound(out/'draft-result.json'),'video':result['video'],'userReview':'pending'})
  if len(sources)!=1:raise ValueError('Validation clips must share exact source scene and route')
  template=Path(__file__).resolve().parents[2]/'assets/h5/tour/blender-validation-template.html'

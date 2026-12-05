@@ -27,3 +27,11 @@ jobs:
         run: npm install --prefix .ci-tools --no-save --ignore-scripts --no-audit --no-fund --no-package-lock three@0.180.0 esbuild@0.25.10
       - name: Shared source regression (no Blender, browser or remote jobs)
         run: python scripts/release_smoke.py --out .ci-evidence --node node --test-node-modules .ci-tools/node_modules
+      - name: Keep detailed check output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.os }}-py${{ matrix.python }}
+          path: .ci-evidence
+          include-hidden-files: true
+          if-no-files-found: warn

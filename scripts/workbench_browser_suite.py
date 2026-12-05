@@ -1,5 +1,5 @@
 """Generated-artifact browser acceptance with existing local tools; loopback only."""
-import argparse, functools, hashlib, http.server, json, os, shutil, signal, subprocess, sys, threading
+import argparse, functools, hashlib, http.server, json, math, os, shutil, signal, subprocess, sys, threading
 from pathlib import Path
 from urllib.parse import urlsplit,urlunsplit
 
@@ -43,6 +43,15 @@ def point_inside(point,poly):
   if (a[1]>y)!=(b[1]>y) and x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]:inside=not inside
  return inside
 
+def has_tucked_pair(furniture):
+ # Same overlap rule as test_plan_furniture_order_browser.mjs: a free seat tucked under a free table or desk.
+ def box(v):
+  r=math.radians(v.get('rot',0));w=abs(math.cos(r))*v['w']+abs(math.sin(r))*v['d'];d=abs(math.sin(r))*v['w']+abs(math.cos(r))*v['d']
+  return v['cx']-w/2,v['cy']-d/2,v['cx']+w/2,v['cy']+d/2
+ free=[v for v in furniture if not v.get('assemblyOwner')]
+ tables=[box(v) for v in free if v['type'] in {'desk','dresser','table'}];seats=[box(v) for v in free if v['type'] in {'chair','officechair','barstool'}]
+ return any(min(a[2],b[2])-max(a[0],b[0])>80 and min(a[3],b[3])-max(a[1],b[1])>60 for a in tables for b in seats)
+
 def prerequisite(case,name):
  s=case['initialState'];f=s['furniture'];types={v['type'] for v in f};walls=s['walls'];opens=[o for w in walls for o in w.get('opens',[])];kinds={o['kind'] for o in opens};rooms={r['id'] for r in case['model']['rooms']}
  conditions={
@@ -62,7 +71,7 @@ def prerequisite(case,name):
   'styled':({'living','dining','hall','primary','bed_nw','bed_ne','closet','kitchen','bath_public'}<=rooms and 'shower' in types and not any(v.get('floorStyleMode')=='fixed' for v in s.get('rooms',{}).values()),'existing style regression requires the declared reference room ids'),
   'wet_rooms':(any((r.get('function') or r.get('usage') or r.get('role')) in {'kitchen','bathroom','bath','toilet'} or any(v in (str(r.get('id',''))+str(r.get('name',''))).lower() for v in ['kitchen','bath','toilet','厨','卫','浴']) for r in case['model']['rooms']),'needs a kitchen or bathroom'),
   'furniture_styles':({'sofa','chair','tvstand'}<=types and case.get('readLocalStorage') is not False,'needs core furniture and enabled browser persistence'),
-  'plan_pair':(bool(types&{'chair','officechair','barstool'}) and bool(types&{'desk','dresser','table'}),'needs a tucked seat/table pair; no silent empty-target pass'),
+  'plan_pair':(has_tucked_pair(f),'needs a tucked seat/table pair; no silent empty-target pass'),
   'style_locks':('wardrobe' in types and bool(s.get('wallFinishes')) and 'living' in rooms,'existing style-lock regression requires wardrobe, living and wall finishes'),
  }
  return conditions.get(name,(True,''))
