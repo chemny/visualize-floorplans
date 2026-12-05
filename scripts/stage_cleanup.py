@@ -213,7 +213,8 @@ def apply(root, inventory, plan_path, approval, backup_dir):
             for item in plan['candidates']:
                 z.write(local(root, item['path']), item['path'])
             z.writestr('cleanup-backup-manifest.json', json.dumps(plan, ensure_ascii=False))
-        with archive.open('rb') as f:
+        # Windows only flushes a handle opened for writing; r+b changes no bytes.
+        with archive.open('r+b') as f:
             os.fsync(f.fileno())
         with zipfile.ZipFile(archive) as z:
             if z.testzip() is not None:
